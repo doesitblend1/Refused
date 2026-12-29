@@ -21,6 +21,9 @@ def strip_json(data: Any, field_names_lower: frozenset[str]) -> tuple[int, int]:
                 for stream in child:
                     if not isinstance(stream, dict):
                         continue
+                    kind = stream.get("Type", stream.get("type"))
+                    if isinstance(kind, str) and kind.lower() == "subtitle":
+                        continue
                     streams += 1
                     for k in [k for k in stream if k.lower() in field_names_lower]:
                         del stream[k]
